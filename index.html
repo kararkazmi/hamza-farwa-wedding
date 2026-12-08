@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3eb">
+<title>Hamza & Farwa | Walima Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f8f3eb;--paper:#fffdf9;--gold:#b89a65;--ink:#51483d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat, sans-serif;min-height:100vh;overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.card{width:min(100%,560px);text-align:center;background:rgba(255,253,249,.94);border:1px solid #d8c6a6;padding:48px 26px 36px;box-shadow:0 18px 55px #6b56301c;position:relative;z-index:1;animation:rise 1.3s ease both}
+.card:before,.card:after{content:"✧";position:absolute;color:var(--gold);font-size:25px}
+.card:before{top:14px;left:18px}.card:after{bottom:14px;right:18px}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#9c8050}
+h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:400;margin:20px 0 4px}
+.amp{font:italic 25px "Cormorant Garamond",serif;color:#c2a778}
+.subtitle{font:500 15px "Cormorant Garamond",serif;letter-spacing:3px;text-transform:uppercase;margin:24px 0 8px}
+.invite{font:20px "Cormorant Garamond",serif;line-height:1.55;margin:0 auto 25px;max-width:390px}
+.rule{width:90px;height:1px;background:var(--gold);margin:22px auto}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
+.detail{padding:15px 8px;border:1px solid #e5dac7;background:#fffefa}
+.detail.wide{grid-column:1/-1}
+.label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#a18454;margin-bottom:7px}
+.value{font:20px "Cormorant Garamond",serif}
+.count-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#9c8050}
+.countdown{display:flex;justify-content:center;gap:17px;margin:13px 0 5px}
+.countdown strong{display:block;font:25px "Cormorant Garamond",serif;color:#9c8050}
+.countdown span{font-size:8px;letter-spacing:1px;text-transform:uppercase}
+.footer{font:italic 19px "Cormorant Garamond",serif;margin-top:24px}
+.music{border:1px solid var(--gold);background:transparent;color:#8d744b;padding:11px 18px;border-radius:30px;font:10px Montserrat;letter-spacing:1px;margin-top:15px;cursor:pointer}
+#curtain{position:fixed;inset:0;z-index:5;display:flex;pointer-events:none}
+.panel{width:50%;height:100%;background:linear-gradient(90deg,#b49a75,#e7d8bd 45%,#b99e78);box-shadow:inset 0 0 30px #70512b55;transition:transform 2.1s cubic-bezier(.77,0,.18,1)}
+.panel:first-child{border-right:2px solid #f4e8d3}
+#curtain.open .panel:first-child{transform:translateX(-102%)}
+#curtain.open .panel:last-child{transform:translateX(102%)}
+#curtain:after{content:"Tap to open invitation";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff9ee;letter-spacing:3px;font-size:10px;text-shadow:0 1px 5px #665238}
+#curtain.open:after{opacity:0;transition:opacity .4s}
+.open-btn{position:fixed;z-index:6;top:calc(50% + 28px);left:50%;transform:translateX(-50%);border:1px solid #fff4df;background:#fffaf0;color:#8e744c;padding:10px 18px;border-radius:25px;font:10px Montserrat;letter-spacing:1px;cursor:pointer}
+#curtain.open~.open-btn{display:none}
+.sparkle{position:fixed;color:#c6a66c;pointer-events:none;animation:twinkle 3s infinite ease-in-out}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.2)}}
+@media(max-width:420px){.card{padding:40px 18px 30px}.details{gap:8px}.countdown{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="curtain"><div class="panel"></div><div class="panel"></div></div>
+<button class="open-btn" id="openBtn">OPEN INVITATION</button>
+<main>
+<article class="card">
+<div class="kicker">Together with their families</div>
+<div class="subtitle">Request the pleasure of your company at the</div>
+<h1>Hamza <span class="amp">&</span> Farwa</h1>
+<div class="rule"></div>
+<div class="subtitle">Walima Celebration</div>
+<p class="invite">With joy and gratitude, we invite you to celebrate this special occasion with us.</p>
+<div class="details">
+<div class="detail"><div class="label">Date</div><div class="value">10 January 2027</div></div>
+<div class="detail"><div class="label">Time</div><div class="value">7:00 PM</div></div>
+<div class="detail wide"><div class="label">Venue</div><div class="value">Royal Palace Marquee</div></div>
+</div>
+<div class="count-title">Counting down to the celebration</div>
+<div class="countdown" id="countdown">
+<div><strong id="days">--</strong><span>Days</span></div>
+<div><strong id="hours">--</strong><span>Hours</span></div>
+<div><strong id="minutes">--</strong><span>Minutes</span></div>
+<div><strong id="seconds">--</strong><span>Seconds</span></div>
+</div>
+<div class="rule"></div>
+<div class="footer">With love, Hamza & Farwa</div>
+<button class="music" id="musicBtn" type="button">♫ MUSIC: OFF</button>
+<p style="font-size:9px;letter-spacing:1px;color:#a28b68;margin:12px 0 0">WE LOOK FORWARD TO CELEBRATING WITH YOU</p>
+</article>
+</main>
+<script>
+const curtain=document.getElementById('curtain');
+function openInvite(){curtain.classList.add('open');document.getElementById('openBtn').style.display='none';}
+document.getElementById('openBtn').addEventListener('click',openInvite);
+curtain.addEventListener('click',openInvite);
+const target=new Date('2027-01-10T19:00:00+05:00').getTime();
+function tick(){
+ let diff=Math.max(0,target-Date.now());
+ const d=Math.floor(diff/86400000);diff%=86400000;
+ const h=Math.floor(diff/3600000);diff%=3600000;
+ const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);
+ document.getElementById('days').textContent=d;
+ document.getElementById('hours').textContent=h;
+ document.getElementById('minutes').textContent=m;
+ document.getElementById('seconds').textContent=s;
+}
+tick();setInterval(tick,1000);
+// Add your own licensed MP3 file as "music.mp3" in the same GitHub repository to enable this button.
+const music=new Audio('music.mp3');music.loop=true;
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+ try{
+  if(music.paused){await music.play();musicBtn.textContent='♫ MUSIC: ON';}
+  else{music.pause();musicBtn.textContent='♫ MUSIC: OFF';}
+ }catch(e){musicBtn.textContent='ADD music.mp3 TO ENABLE';}
+});
+for(let i=0;i<12;i++){const star=document.createElement('span');star.className='sparkle';star.textContent='✧';star.style.left=(Math.random()*96+2)+'%';star.style.top=(Math.random()*96+2)+'%';star.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(star);}
+</script>
+</body>
+</html>
