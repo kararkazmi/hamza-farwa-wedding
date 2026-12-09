@@ -39,7 +39,7 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #curtain{position:fixed;inset:0;z-index:20;display:block;background:#f8f3eb;cursor:pointer;overflow:hidden}
-.curtain-panel{position:absolute;top:0;width:50%;height:100%;background-image:url("entrance-cover.jpeg");background-repeat:no-repeat;background-size:200% 100%;transition:transform .75s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.curtain-panel{position:absolute;top:0;width:50%;height:100%;background-image:url("entrance-cover.jpeg");background-repeat:no-repeat;background-size:200% 100%;transition:transform 1.5s cubic-bezier(.4,0,.2,1);will-change:transform}
 .curtain-left{left:0;background-position:left center}
 .curtain-right{right:0;background-position:right center}
 #curtain.open .curtain-left{transform:translateX(-101%)}
@@ -83,7 +83,7 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 const curtain = document.getElementById('curtain');
 function openCurtains(){
   curtain.classList.add('open');
-  window.setTimeout(() => { curtain.style.display = 'none'; }, 800);
+  window.setTimeout(() => { curtain.style.display = 'none'; }, 1600);
 }
 curtain.addEventListener('click', openCurtains);
 curtain.addEventListener('keydown', event => {
