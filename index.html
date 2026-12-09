@@ -11,7 +11,7 @@
 <style>
 :root{--cream:#f8f3eb;--paper:#fffdf9;--gold:#b89a65;--ink:#51483d}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat, sans-serif;min-height:100vh;overflow-x:hidden}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,sans-serif;min-height:100vh;overflow-x:hidden}
 main{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
 .card{width:min(100%,560px);text-align:center;background:rgba(255,253,249,.94);border:1px solid #d8c6a6;padding:48px 26px 36px;box-shadow:0 18px 55px #6b56301c;position:relative;z-index:1;animation:rise 1.3s ease both}
 .card:before,.card:after{content:"✧";position:absolute;color:var(--gold);font-size:25px}
@@ -78,6 +78,7 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 <p style="font-size:9px;letter-spacing:1px;color:#a28b68;margin:12px 0 0">WE LOOK FORWARD TO CELEBRATING WITH YOU</p>
 </article>
 </main>
+<audio id="bgMusic" src="wedding-song.mp3" preload="auto" loop></audio>
 <script>
 const curtain=document.getElementById('curtain');
 function openInvite(){curtain.classList.add('open');document.getElementById('openBtn').style.display='none';}
@@ -95,15 +96,15 @@ function tick(){
  document.getElementById('seconds').textContent=s;
 }
 tick();setInterval(tick,1000);
-// Add your own licensed MP3 file as "music.mp3" in the same GitHub repository to enable this button.
-const music=new Audio('music.mp3');music.loop=true;
+const music=document.getElementById('bgMusic');
 const musicBtn=document.getElementById('musicBtn');
 musicBtn.addEventListener('click',async()=>{
  try{
   if(music.paused){await music.play();musicBtn.textContent='♫ MUSIC: ON';}
   else{music.pause();musicBtn.textContent='♫ MUSIC: OFF';}
- }catch(e){musicBtn.textContent='ADD music.mp3 TO ENABLE';}
+ }catch(e){musicBtn.textContent='♫ MUSIC UNAVAILABLE';}
 });
+music.addEventListener('ended',()=>{musicBtn.textContent='♫ MUSIC: OFF';});
 for(let i=0;i<12;i++){const star=document.createElement('span');star.className='sparkle';star.textContent='✧';star.style.left=(Math.random()*96+2)+'%';star.style.top=(Math.random()*96+2)+'%';star.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(star);}
 </script>
 </body>
