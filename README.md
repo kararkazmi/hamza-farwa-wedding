@@ -1,1 +1,1 @@
-# hamza-farwa-wedding.
+# hamza-farwa-wedding
