@@ -37,9 +37,18 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:420px){.card{padding:36px 18px 30px}.details{gap:8px}.countdown{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#curtain{position:fixed;inset:0;z-index:20;display:block;background:#f8f3eb;cursor:pointer;overflow:hidden}
+.curtain-panel{position:absolute;top:0;width:50%;height:100%;background-image:url("entrance-cover.jpeg");background-repeat:no-repeat;background-size:200% 100%;transition:transform 2s cubic-bezier(.77,0,.18,1);will-change:transform}
+.curtain-left{left:0;background-position:left center}
+.curtain-right{right:0;background-position:right center}
+#curtain.open .curtain-left{transform:translateX(-101%)}
+#curtain.open .curtain-right{transform:translateX(101%)}
+
 </style>
 </head>
 <body>
+<div id="curtain" role="button" aria-label="Tap to open the curtains" tabindex="0"><div class="curtain-panel curtain-left"></div><div class="curtain-panel curtain-right"></div></div>
 <main>
 <article class="card">
 <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -69,6 +78,17 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 </main>
 <audio id="bgMusic" src="wedding-song.m4a" preload="auto" loop></audio>
 <script>
+
+const curtain = document.getElementById('curtain');
+function openCurtains(){ curtain.classList.add('open'); }
+curtain.addEventListener('click', openCurtains);
+curtain.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openCurtains();
+  }
+});
+
 const target = new Date('2027-01-10T19:00:00+05:00').getTime();
 function updateCountdown(){
   let diff = Math.max(0, target - Date.now());
