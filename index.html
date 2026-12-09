@@ -7,16 +7,16 @@
 <title>Hamza & Farwa | Walima Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f8f3eb;--paper:#fffdf9;--gold:#b89a65;--ink:#51483d}
+:root{--cream:#f8f3eb;--gold:#b89a65;--ink:#51483d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,sans-serif;min-height:100vh;overflow-x:hidden}
-main{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
-.card{width:min(100%,560px);text-align:center;background:rgba(255,253,249,.94);border:1px solid #d8c6a6;padding:48px 26px 36px;box-shadow:0 18px 55px #6b56301c;position:relative;z-index:1;animation:rise 1.3s ease both}
+main{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.card{width:min(100%,560px);text-align:center;background:#fffdf9;border:1px solid #d8c6a6;padding:42px 26px 36px;box-shadow:0 18px 55px #6b56301c;position:relative;animation:rise 1s ease both}
 .card:before,.card:after{content:"✧";position:absolute;color:var(--gold);font-size:25px}
 .card:before{top:14px;left:18px}.card:after{bottom:14px;right:18px}
-.bismillah{display:block!important;visibility:visible!important;opacity:1!important;font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:34px;font-weight:700;color:#9b7944;direction:rtl;unicode-bidi:plaintext;line-height:1.9;margin:0 auto 18px;padding:0 4px;letter-spacing:0;text-align:center;min-height:64px}
+.bismillah{font-family:"Noto Naskh Arabic",serif;font-size:32px;font-weight:700;color:#9b7944;direction:rtl;line-height:1.9;margin:0 auto 16px;text-align:center}
 .kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#9c8050}
 h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:400;margin:20px 0 4px}
 .amp{font:italic 25px "Cormorant Garamond",serif;color:#c2a778}
@@ -34,23 +34,12 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 .countdown span{font-size:8px;letter-spacing:1px;text-transform:uppercase}
 .footer{font:italic 19px "Cormorant Garamond",serif;margin-top:24px}
 .music{border:1px solid var(--gold);background:transparent;color:#8d744b;padding:11px 18px;border-radius:30px;font:10px Montserrat;letter-spacing:1px;margin-top:15px;cursor:pointer}
-#curtain{position:fixed;inset:0;z-index:10;display:flex;overflow:hidden;background:#f8f3eb;cursor:pointer}
-.entry-panel{width:50%;height:100%;background-image:url("entrance-cover.jpeg");background-repeat:no-repeat;background-size:200% 100%;transition:transform 1.8s cubic-bezier(.77,0,.18,1);will-change:transform}
-.entry-panel.left{background-position:left center}
-.entry-panel.right{background-position:right center}
-#curtain.open .entry-panel.left{transform:translateX(-101%)}
-#curtain.open .entry-panel.right{transform:translateX(101%)} 
-#curtain.open{pointer-events:none}
-.open-btn{display:none!important}
-.sparkle{position:fixed;color:#c6a66c;pointer-events:none;animation:twinkle 3s infinite ease-in-out}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.2)}}
-@media(max-width:420px){.card{padding:40px 18px 30px}.details{gap:8px}.countdown{gap:12px}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){.card{padding:36px 18px 30px}.details{gap:8px}.countdown{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="curtain" role="button" aria-label="Tap to open the curtains" tabindex="0"><div class="curtain-panel curtain-left"></div><div class="curtain-panel curtain-right"></div></div><div class="entry-panel right"></div></div>
 <main>
 <article class="card">
 <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -66,7 +55,7 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 <div class="detail wide"><div class="label">Venue</div><div class="value">Royal Palace Marquee</div></div>
 </div>
 <div class="count-title">Counting down to the celebration</div>
-<div class="countdown" id="countdown">
+<div class="countdown">
 <div><strong id="days">--</strong><span>Days</span></div>
 <div><strong id="hours">--</strong><span>Hours</span></div>
 <div><strong id="minutes">--</strong><span>Minutes</span></div>
@@ -80,32 +69,29 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 </main>
 <audio id="bgMusic" src="wedding-song.m4a" preload="auto" loop></audio>
 <script>
-const curtain=document.getElementById('curtain');
-function openInvite(){curtain.classList.add('open');}
-curtain.addEventListener('click',openInvite);
-curtain.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
-const target=new Date('2027-01-10T19:00:00+05:00').getTime();
-function tick(){
- let diff=Math.max(0,target-Date.now());
- const d=Math.floor(diff/86400000);diff%=86400000;
- const h=Math.floor(diff/3600000);diff%=3600000;
- const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);
- document.getElementById('days').textContent=d;
- document.getElementById('hours').textContent=h;
- document.getElementById('minutes').textContent=m;
- document.getElementById('seconds').textContent=s;
+const target = new Date('2027-01-10T19:00:00+05:00').getTime();
+function updateCountdown(){
+  let diff = Math.max(0, target - Date.now());
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hours = Math.floor(diff / 3600000); diff %= 3600000;
+  const minutes = Math.floor(diff / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
+  document.getElementById('minutes').textContent = minutes;
+  document.getElementById('seconds').textContent = seconds;
 }
-tick();setInterval(tick,1000);
-const music=document.getElementById('bgMusic');
-const musicBtn=document.getElementById('musicBtn');
-musicBtn.addEventListener('click',async()=>{
- try{
-  if(music.paused){await music.play();musicBtn.textContent='♫ MUSIC: ON';}
-  else{music.pause();musicBtn.textContent='♫ MUSIC: OFF';}
- }catch(e){musicBtn.textContent='♫ MUSIC UNAVAILABLE';}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+musicBtn.addEventListener('click', async () => {
+  try {
+    if (music.paused) { await music.play(); musicBtn.textContent = '♫ MUSIC: ON'; }
+    else { music.pause(); musicBtn.textContent = '♫ MUSIC: OFF'; }
+  } catch (error) { musicBtn.textContent = '♫ MUSIC UNAVAILABLE'; }
 });
-music.addEventListener('ended',()=>{musicBtn.textContent='♫ MUSIC: OFF';});
-for(let i=0;i<12;i++){const star=document.createElement('span');star.className='sparkle';star.textContent='✧';star.style.left=(Math.random()*96+2)+'%';star.style.top=(Math.random()*96+2)+'%';star.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(star);}
 </script>
 </body>
 </html>
