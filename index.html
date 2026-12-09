@@ -16,7 +16,7 @@ main{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position
 .card{width:min(100%,560px);text-align:center;background:rgba(255,253,249,.94);border:1px solid #d8c6a6;padding:48px 26px 36px;box-shadow:0 18px 55px #6b56301c;position:relative;z-index:1;animation:rise 1.3s ease both}
 .card:before,.card:after{content:"✧";position:absolute;color:var(--gold);font-size:25px}
 .card:before{top:14px;left:18px}.card:after{bottom:14px;right:18px}
-.bismillah{display:block;font-family:"Noto Naskh Arabic","Amiri","Noto Naskh", "Times New Roman",serif;font-size:32px;font-weight:700;color:#9b7944;direction:rtl;unicode-bidi:plaintext;line-height:2;margin:0 auto 22px;letter-spacing:0;text-align:center;min-height:58px}
+.bismillah{display:block!important;visibility:visible!important;opacity:1!important;font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:34px;font-weight:700;color:#9b7944;direction:rtl;unicode-bidi:plaintext;line-height:1.9;margin:0 auto 18px;padding:0 4px;letter-spacing:0;text-align:center;min-height:64px}
 .kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#9c8050}
 h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:400;margin:20px 0 4px}
 .amp{font:italic 25px "Cormorant Garamond",serif;color:#c2a778}
@@ -34,15 +34,10 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 .countdown span{font-size:8px;letter-spacing:1px;text-transform:uppercase}
 .footer{font:italic 19px "Cormorant Garamond",serif;margin-top:24px}
 .music{border:1px solid var(--gold);background:transparent;color:#8d744b;padding:11px 18px;border-radius:30px;font:10px Montserrat;letter-spacing:1px;margin-top:15px;cursor:pointer}
-#curtain{position:fixed;inset:0;z-index:5;display:flex;pointer-events:none}
-.panel{width:50%;height:100%;background:linear-gradient(90deg,#b49a75,#e7d8bd 45%,#b99e78);box-shadow:inset 0 0 30px #70512b55;transition:transform 2.1s cubic-bezier(.77,0,.18,1)}
-.panel:first-child{border-right:2px solid #f4e8d3}
-#curtain.open .panel:first-child{transform:translateX(-102%)}
-#curtain.open .panel:last-child{transform:translateX(102%)}
-#curtain:after{content:"Tap to open invitation";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff9ee;letter-spacing:3px;font-size:10px;text-shadow:0 1px 5px #665238}
-#curtain.open:after{opacity:0;transition:opacity .4s}
-.open-btn{position:fixed;z-index:6;top:calc(50% + 28px);left:50%;transform:translateX(-50%);border:1px solid #fff4df;background:#fffaf0;color:#8e744c;padding:10px 18px;border-radius:25px;font:10px Montserrat;letter-spacing:1px;cursor:pointer}
-#curtain.open~.open-btn{display:none}
+#curtain{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#f8f3eb;cursor:pointer;opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease}
+.entry-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#curtain.open{opacity:0;visibility:hidden;pointer-events:none}
+.open-btn{display:none!important}
 .sparkle{position:fixed;color:#c6a66c;pointer-events:none;animation:twinkle 3s infinite ease-in-out}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.2)}}
@@ -51,8 +46,7 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 </style>
 </head>
 <body>
-<div id="curtain"><div class="panel"></div><div class="panel"></div></div>
-<button class="open-btn" id="openBtn">OPEN INVITATION</button>
+<div id="curtain" role="button" aria-label="Tap to enter invitation" tabindex="0"><img class="entry-image" src="entrance-cover.jpeg" alt="Tap to enter invitation"></div>
 <main>
 <article class="card">
 <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -83,9 +77,9 @@ h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:40
 <audio id="bgMusic" src="wedding-song.m4a" preload="auto" loop></audio>
 <script>
 const curtain=document.getElementById('curtain');
-function openInvite(){curtain.classList.add('open');document.getElementById('openBtn').style.display='none';}
-document.getElementById('openBtn').addEventListener('click',openInvite);
+function openInvite(){curtain.classList.add('open');}
 curtain.addEventListener('click',openInvite);
+curtain.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
 const target=new Date('2027-01-10T19:00:00+05:00').getTime();
 function tick(){
  let diff=Math.max(0,target-Date.now());
