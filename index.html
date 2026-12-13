@@ -182,7 +182,7 @@ h1{font:clamp(58px,12vw,94px)/.95 "Great Vibes",cursive;font-weight:400;color:va
     <a class="rsvp-link" href="#details">VIEW EVENT DETAILS&nbsp; →</a>
   </div>
   <div class="footer">With love, Hamza & Farwa</div>
-  <button class="music" id="musicBtn" type="button">♫ &nbsp; PLAY WEDDING SONG</button>
+  <button class="music" id="musicBtn" type="button">♫ &nbsp; MUSIC STARTS ON ENTRY</button>
   <p class="closing">WE LOOK FORWARD TO CELEBRATING WITH YOU</p>
 </article>
 </main>
@@ -193,6 +193,13 @@ const curtain = document.getElementById('curtain');
 function openCurtains(){
   if(curtain.classList.contains('open')) return;
   curtain.classList.add('open');
+  // Start music from the visitor's entrance tap (required by many mobile browsers).
+  music.play().then(() => {
+    musicBtn.textContent = '♫  MUSIC: ON';
+  }).catch(() => {
+    // If the browser blocks playback, the visible music button remains available.
+    musicBtn.textContent = '♫  TAP TO PLAY WEDDING SONG';
+  });
   window.setTimeout(() => { curtain.style.display = 'none'; }, 1600);
 }
 curtain.addEventListener('click', openCurtains);
