@@ -3,102 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f3eb">
+<meta name="theme-color" content="#310008">
 <title>Hamza & Farwa | Walima Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f8f3eb;--gold:#b89a65;--ink:#51483d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,sans-serif;min-height:100vh;overflow-x:hidden}
-main{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
-.card{width:min(100%,560px);text-align:center;background:#fffdf9;border:1px solid #d8c6a6;padding:42px 26px 36px;box-shadow:0 18px 55px #6b56301c;position:relative;animation:none}
-.card:before,.card:after{content:"✧";position:absolute;color:var(--gold);font-size:25px}
-.card:before{top:14px;left:18px}.card:after{bottom:14px;right:18px}
-.bismillah{font-family:"Noto Naskh Arabic",serif;font-size:32px;font-weight:700;color:#9b7944;direction:rtl;line-height:1.9;margin:0 auto 16px;text-align:center}
-.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#9c8050}
-h1{font:clamp(54px,12vw,78px) "Great Vibes",cursive;color:#a88b59;font-weight:400;margin:20px 0 4px}
-.amp{font:italic 25px "Cormorant Garamond",serif;color:#c2a778}
-.subtitle{font:500 15px "Cormorant Garamond",serif;letter-spacing:3px;text-transform:uppercase;margin:24px 0 8px}
-.invite{font:20px "Cormorant Garamond",serif;line-height:1.55;margin:0 auto 25px;max-width:390px}
-.rule{width:90px;height:1px;background:var(--gold);margin:22px auto}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
-.detail{padding:15px 8px;border:1px solid #e5dac7;background:#fffefa}
-.detail.wide{grid-column:1/-1}
-.label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#a18454;margin-bottom:7px}
-.value{font:20px "Cormorant Garamond",serif}
-.count-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#9c8050}
-.countdown{display:flex;justify-content:center;gap:17px;margin:13px 0 5px}
-.countdown strong{display:block;font:25px "Cormorant Garamond",serif;color:#9c8050}
-.countdown span{font-size:8px;letter-spacing:1px;text-transform:uppercase}
-.footer{font:italic 19px "Cormorant Garamond",serif;margin-top:24px}
-
-.location-link{
-  display:inline-block;margin-top:12px;padding:10px 18px;
-  border:1px solid var(--gold);border-radius:30px;
-  color:#8d744b;text-decoration:none;font:10px Montserrat,sans-serif;
-  letter-spacing:1px;transition:background .2s,color .2s
+:root{
+  --wine:#310008;--wine2:#57000d;--wine3:#190004;
+  --gold:#e8bd70;--gold2:#ffdf9b;--cream:#fff0d0;
 }
-.location-link:hover{background:var(--gold);color:#fff}
-\n.music{border:1px solid var(--gold);background:transparent;color:#8d744b;padding:11px 18px;border-radius:30px;font:10px Montserrat;letter-spacing:1px;margin-top:15px;cursor:pointer}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:420px){.card{padding:36px 18px 30px}.details{gap:8px}.countdown{gap:12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-#curtain{position:fixed;inset:0;z-index:20;display:block;background:#f8f3eb;cursor:pointer;overflow:hidden}
-.curtain-panel{position:absolute;top:0;width:50%;height:100%;background-image:url("entrance-cover.jpeg");background-repeat:no-repeat;background-size:200% 100%;transition:transform 1.5s cubic-bezier(.4,0,.2,1);will-change:transform}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);
+  font-family:Montserrat,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 18%,#710d1b 0%,transparent 48%),
+    linear-gradient(135deg,#190004,#4a000b 48%,#210006);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;
+  background-image:radial-gradient(#ffd98a 0.7px,transparent .7px);
+  background-size:23px 23px;
+}
+.site-header,.page-main{position:relative;z-index:1}
+.site-header{
+  width:min(1120px,calc(100% - 28px));margin:16px auto 0;padding:13px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid #c58c43;border-radius:50px;
+  background:linear-gradient(90deg,#1d0005ed,#4a000de8,#1d0005ed);
+  box-shadow:0 8px 28px #0008,inset 0 0 18px #d99c3b18;
+}
+.brand{font:clamp(25px,4vw,38px) "Great Vibes",cursive;color:var(--gold2);white-space:nowrap}
+.brand span{font-family:"Cormorant Garamond",serif;font-size:25px;margin-right:8px}
+nav{display:flex;gap:clamp(12px,3vw,30px)}
+nav a{color:var(--cream);text-decoration:none;font:600 11px Montserrat,sans-serif;letter-spacing:1px;text-transform:uppercase}
+nav a:hover{color:var(--gold2)}
+.page-main{padding:34px 14px 54px}
+.invitation{
+  width:min(760px,100%);margin:0 auto;text-align:center;position:relative;
+  padding:clamp(28px,6vw,58px) clamp(18px,5vw,54px) 36px;
+  border:1px solid #d59b4d;border-radius:5px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#780d1b88,transparent 55%),
+    linear-gradient(160deg,#3b0009f2,#210005f5 58%,#3b0009f2);
+  box-shadow:0 22px 70px #0009,inset 0 0 0 7px #d39b4b12,inset 0 0 50px #e7ae4b12;
+  animation:rise .9s ease both;
+}
+.invitation:before,.invitation:after{
+  content:"✦  ❧  ✦";position:absolute;left:50%;transform:translateX(-50%);
+  color:var(--gold);font-size:18px;letter-spacing:8px;white-space:nowrap
+}
+.invitation:before{top:12px}.invitation:after{bottom:10px}
+.bismillah{font:30px "Noto Naskh Arabic",serif;color:var(--gold2);direction:rtl;margin:0 auto 18px}
+.kicker,.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font:clamp(58px,12vw,94px)/.95 "Great Vibes",cursive;font-weight:400;color:var(--gold2);margin:24px 0 4px;text-shadow:0 0 24px #f3b64d55}
+.amp{font:italic .42em "Cormorant Garamond",serif;color:#fff0c7}
+.heart-rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold2);font-size:30px;margin:12px auto 18px}
+.heart-rule:before,.heart-rule:after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.subtitle{font:600 15px "Cormorant Garamond",serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);margin:18px 0 8px}
+.invite{font:21px/1.5 "Cormorant Garamond",serif;max-width:470px;margin:0 auto 24px;color:#fff0d5}
+.tagline{font:italic 21px "Cormorant Garamond",serif;color:var(--gold);margin:0 0 26px}
+.count-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:22px}
+.countdown{display:flex;justify-content:center;gap:clamp(7px,2vw,16px);margin:15px auto 26px;flex-wrap:wrap}
+.countdown>div{
+  width:clamp(68px,16vw,105px);min-height:82px;display:grid;align-content:center;gap:2px;
+  border:1px solid var(--gold);border-radius:5px;
+  background:linear-gradient(145deg,#210005,#51000d);
+  box-shadow:0 0 15px #e5a74232,inset 0 0 12px #e5a74212;
+  outline:1px solid #e5b35b44;outline-offset:3px
+}
+.countdown strong{font:clamp(28px,6vw,42px) "Cormorant Garamond",serif;color:var(--gold2)}
+.countdown span{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#f8dfb4}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:26px 0 22px;border-top:1px solid #c68f4b88;border-bottom:1px solid #c68f4b88;padding:18px 0}
+.detail{padding:7px 10px;border-right:1px solid #c68f4b66}
+.detail:last-child{border-right:0}
+.label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.value{font:21px/1.2 "Cormorant Garamond",serif;color:#fff0d0}
+.location-link{
+  display:inline-block;margin-top:10px;padding:9px 15px;border:1px solid var(--gold);
+  border-radius:30px;color:var(--gold2);text-decoration:none;font:9px Montserrat,sans-serif;
+  letter-spacing:1px;transition:.2s
+}
+.location-link:hover{background:var(--gold);color:#310008}
+.rsvp-link,.music{
+  display:inline-block;border:1px solid var(--gold2);border-radius:40px;
+  color:var(--gold2);background:linear-gradient(90deg,#65000f,#300006);
+  padding:13px 27px;text-decoration:none;font:600 11px Montserrat,sans-serif;
+  letter-spacing:2px;box-shadow:0 0 20px #e5a74235;cursor:pointer;transition:transform .2s,box-shadow .2s
+}
+.rsvp-link:hover,.music:hover{transform:translateY(-2px);box-shadow:0 0 28px #e5a74266}
+.footer{font:italic 23px "Cormorant Garamond",serif;color:var(--gold2);margin:24px 0 14px}
+.music{margin-top:14px;background:#1e0005}
+.closing{font-size:9px;letter-spacing:2px;color:#d9b77d;margin:15px 0 0}
+#curtain{
+  position:fixed;inset:0;z-index:20;display:block;overflow:hidden;cursor:pointer;
+  background:#250006;
+}
+.curtain-panel{
+  position:absolute;top:0;width:50%;height:100%;
+  background-image:url("entrance-cover.jpeg");background-repeat:no-repeat;
+  background-size:200% 100%;
+  transition:transform 1.55s cubic-bezier(.4,0,.2,1);will-change:transform;
+}
 .curtain-left{left:0;background-position:left center}
 .curtain-right{right:0;background-position:right center}
 #curtain.open .curtain-left{transform:translateX(-101%)}
 #curtain.open .curtain-right{transform:translateX(101%)}
 #curtain.open{pointer-events:none}
-
+.enter-prompt{
+  position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);
+  z-index:2;text-align:center;color:var(--gold2);font:italic clamp(25px,6vw,39px) "Great Vibes",cursive;
+  text-shadow:0 2px 15px #000,0 0 15px #ffc65e;pointer-events:none;
+  animation:glow 2s ease-in-out infinite alternate;
+}
+.enter-prompt span{display:block;font:27px "Cormorant Garamond",serif;margin-top:5px}
+#curtain.open .enter-prompt{opacity:0;transition:opacity .3s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{from{text-shadow:0 2px 12px #000,0 0 9px #ffc65e}to{text-shadow:0 2px 15px #000,0 0 24px #ffcf72}}
+@media(max-width:560px){
+  .site-header{border-radius:18px;padding:12px 14px;flex-direction:column}
+  nav{width:100%;justify-content:center;gap:18px}
+  nav a{font-size:9px}
+  .page-main{padding:20px 10px 35px}
+  .invitation{padding:34px 16px 30px}
+  .details{grid-template-columns:1fr;gap:12px}
+  .detail{border-right:0;border-bottom:1px solid #c68f4b55;padding:10px}
+  .detail:last-child{border-bottom:0}
+  .value{font-size:22px}
+  .countdown>div{min-height:72px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="curtain" role="button" aria-label="Tap to open the curtains" tabindex="0"><div class="curtain-panel curtain-left"></div><div class="curtain-panel curtain-right"></div></div>
-<main>
-<article class="card">
-<div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-<div class="kicker">Together with their families</div>
-<div class="subtitle">Request the pleasure of your company at the</div>
-<h1>Hamza <span class="amp">&</span> Farwa</h1>
-<div class="rule"></div>
-<div class="subtitle">Walima Celebration</div>
-<p class="invite">With joy and gratitude, we invite you to celebrate this special occasion with us.</p>
-<div class="details">
-<div class="detail"><div class="label">Date</div><div class="value">10 January 2027</div></div>
-<div class="detail"><div class="label">Time</div><div class="value">7:00 PM</div></div>
-<div class="detail wide"><div class="label">Venue</div><div class="value">Royal Palace Marquee</div><a class="location-link" href="https://maps.app.goo.gl/syWBW7DFYyBF65ad8?g_st=com.openai.chat.ShareExtension" target="_blank" rel="noopener noreferrer">⌖ VIEW LOCATION</a></div>
+<div id="curtain" role="button" aria-label="Tap to enter the wedding invitation" tabindex="0">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+  <div class="enter-prompt">Tap to enter<span>♥</span></div>
 </div>
-<div class="count-title">Counting down to the celebration</div>
-<div class="countdown">
-<div><strong id="days">--</strong><span>Days</span></div>
-<div><strong id="hours">--</strong><span>Hours</span></div>
-<div><strong id="minutes">--</strong><span>Minutes</span></div>
-<div><strong id="seconds">--</strong><span>Seconds</span></div>
-</div>
-<div class="rule"></div>
-<div class="footer">With love, Hamza & Farwa</div>
-<button class="music" id="musicBtn" type="button">♫ MUSIC: OFF</button>
-<p style="font-size:9px;letter-spacing:1px;color:#a28b68;margin:12px 0 0">WE LOOK FORWARD TO CELEBRATING WITH YOU</p>
+
+<header class="site-header" id="home">
+  <div class="brand"><span>♡</span>Hamza & Farwa</div>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#story">Our Story</a><a href="#details">Details</a><a href="#rsvp">RSVP</a>
+  </nav>
+</header>
+
+<main class="page-main">
+<article class="invitation" id="story">
+  <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="kicker">Together with their families</div>
+  <div class="subtitle">Request the pleasure of your company at the</div>
+  <h1>Hamza <span class="amp">&</span> Farwa</h1>
+  <div class="heart-rule">♡</div>
+  <div class="subtitle">Walima Celebration</div>
+  <p class="invite">With joy and gratitude, we invite you to celebrate this special occasion with us.</p>
+  <p class="tagline">Two hearts, one beautiful celebration ♥</p>
+
+  <div class="count-title">Counting down to the celebration</div>
+  <div class="countdown" aria-label="Countdown to the celebration">
+    <div><strong id="days">--</strong><span>Days</span></div>
+    <div><strong id="hours">--</strong><span>Hours</span></div>
+    <div><strong id="minutes">--</strong><span>Minutes</span></div>
+    <div><strong id="seconds">--</strong><span>Seconds</span></div>
+  </div>
+
+  <div class="details" id="details">
+    <div class="detail"><div class="label">Date</div><div class="value">10 January 2027</div></div>
+    <div class="detail"><div class="label">Time</div><div class="value">7:00 PM</div></div>
+    <div class="detail"><div class="label">Venue</div><div class="value">Royal Palace Marquee</div>
+      <a class="location-link" href="https://maps.app.goo.gl/syWBW7DFYyBF65ad8?g_st=com.openai.chat.ShareExtension" target="_blank" rel="noopener noreferrer">⌖ VIEW LOCATION</a>
+    </div>
+  </div>
+
+  <div id="rsvp">
+    <a class="rsvp-link" href="#details">VIEW EVENT DETAILS&nbsp; →</a>
+  </div>
+  <div class="footer">With love, Hamza & Farwa</div>
+  <button class="music" id="musicBtn" type="button">♫ &nbsp; PLAY WEDDING SONG</button>
+  <p class="closing">WE LOOK FORWARD TO CELEBRATING WITH YOU</p>
 </article>
 </main>
+
 <audio id="bgMusic" src="wedding-song.m4a" preload="auto" loop></audio>
 <script>
-
 const curtain = document.getElementById('curtain');
 function openCurtains(){
+  if(curtain.classList.contains('open')) return;
   curtain.classList.add('open');
   window.setTimeout(() => { curtain.style.display = 'none'; }, 1600);
 }
 curtain.addEventListener('click', openCurtains);
 curtain.addEventListener('keydown', event => {
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    openCurtains();
-  }
+  if(event.key === 'Enter' || event.key === ' '){event.preventDefault();openCurtains();}
 });
 
 const target = new Date('2027-01-10T19:00:00+05:00').getTime();
@@ -120,9 +219,9 @@ const music = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
 musicBtn.addEventListener('click', async () => {
   try {
-    if (music.paused) { await music.play(); musicBtn.textContent = '♫ MUSIC: ON'; }
-    else { music.pause(); musicBtn.textContent = '♫ MUSIC: OFF'; }
-  } catch (error) { musicBtn.textContent = '♫ MUSIC UNAVAILABLE'; }
+    if(music.paused){await music.play();musicBtn.textContent='♫  MUSIC: ON';}
+    else{music.pause();musicBtn.textContent='♫  PLAY WEDDING SONG';}
+  } catch(error){musicBtn.textContent='♫  MUSIC UNAVAILABLE';}
 });
 </script>
 </body>
